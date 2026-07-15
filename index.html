@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowLong</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background-color: #fff;
+      color: #333;
+    }
+    .main-title {
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 600;
+      font-size: 3rem;
+      line-height: 1.125;
+      color: #363636;
+    }
+    .container {
+      width: 90%;
+      max-width: 1500px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #fff;
+    }
+    .header {
+      padding: 0;
+      margin-bottom: 20px;
+      background: none;
+      box-shadow: none;
+      text-align: center;
+    }
+    h1, h3 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    p {
+      margin: 15px 0;
+    }
+    .authors {
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 40px;
+    }
+    .section {
+      text-align: center;
+      margin-bottom: 3em;
+      padding: 0.5em;
+      background-color: #ffffff;
+      border-radius: 1em;
+      box-shadow: 0 0 1em 0em rgba(0, 0, 0, 0.1);
+    }
+    .section-title {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    /* Publication buttons */
+    .publication-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    .pub-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      background-color: #4a4a4a;
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .pub-button:hover {
+      background-color: #5a5a5a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .pub-button i {
+      font-size: 18px;
+    }
+    /* Video grids */
+    .video-grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      padding: 20px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .video-grid-three {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 20px;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+    /* 3-column comparison grid (Riflex / Ultravico / Ours) */
+    .comparison-grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px 18px;
+      padding: 12px 20px 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .col-label {
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 0 4px;
+      color: #333;
+    }
+    .col-label.ours {
+      color: #7c3aed;
+    }
+    .col-label.ours .ours-pill {
+      background: linear-gradient(90deg, #4c1d95 0%, #a21caf 22%, #ec4899 48%, #f43f5e 72%, #ff3838 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .col-label .base-model {
+      display: block;
+      font-size: 14px;
+      font-weight: 400;
+      color: #777;
+      margin-top: 2px;
+      font-style: italic;
+    }
+    .video-item {
+      position: relative;
+    }
+    .video-item p {
+      display: block;
+      margin-bottom: 0.5em;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      border-radius: 0.5em;
+      box-shadow: 0 0 1em 0em rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      transition: outline 0.15s ease;
+      display: block;
+    }
+    /* Visual cue for the currently-unmuted video */
+    video.audio-active {
+      outline: 3px solid #1e90ff;
+      outline-offset: 2px;
+    }
+    /* Comparison-section videos have no audio — not clickable */
+    .no-audio-section video {
+      cursor: default;
+    }
+    /* 6-column comparison grid (autoregressive baselines) */
+    .comparison-grid-6col {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px 10px;
+      padding: 6px 12px 16px;
+      margin: 0 auto;
+    }
+    .comparison-grid-6col .col-label {
+      font-size: 16px;
+      padding: 6px 0 4px;
+    }
+    .comparison-grid-6col video {
+      border-radius: 0.35em;
+      box-shadow: 0 0 0.4em 0 rgba(0, 0, 0, 0.12);
+    }
+    /* Pagination controls for AR comparison */
+    .ar-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin: 18px auto 4px;
+    }
+    .ar-nav button {
+      font-size: 1.2rem;
+      padding: 8px 22px;
+      cursor: pointer;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .ar-nav button:hover:not(:disabled) {
+      background: #f0f0f0;
+    }
+    .ar-nav button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .ar-nav button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    #ar-page-indicator {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #444;
+      min-width: 160px;
+      text-align: center;
+    }
+    /* Prompt toggle (under each video / row) */
+    .prompt-wrap {
+      width: 100%;
+      margin-top: 8px;
+    }
+    .prompt-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+      padding: 7px 12px;
+      background: #f6f6f6;
+      border: 1px solid #e2e2e2;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #555;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .prompt-toggle:hover { background: #ececec; }
+    .prompt-toggle[aria-expanded="true"] {
+      background: #eaf2ff;
+      border-color: #b8d4ff;
+      color: #1e62d8;
+    }
+    .prompt-toggle .chevron { font-size: 11px; transition: transform 0.2s ease; }
+    .prompt-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    .prompt-toggle .label {
+      flex: 1 1 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .prompt-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.2s ease, margin-top 0.2s ease;
+      margin-top: 0;
+      padding: 0 14px;
+      background: #fafafa;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #333;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+    .prompt-panel.open {
+      max-height: 800px;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border-color: #e5e5e5;
+    }
+    /* Row-level prompt header in comparison grids (placed BELOW the row) */
+    .row-prompt-header {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+
+    /* Text-to-3DGS comparison: 4-column grid (2 pairs of Baseline|Ours per row) */
+    .gs-grid-4col {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px 18px;
+      padding: 12px 20px 20px;
+      max-width: 1500px;
+      margin: 0 auto;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    /* Allow grid cells to shrink and force equal column widths */
+    .gs-grid-4col > * { min-width: 0; }
+    /* Videos are square (448x448 source) — set aspect so cell sizes even before metadata loads */
+    .gs-grid-4col .gs-video-wrap {
+      aspect-ratio: 1 / 1;
+    }
+    .gs-grid-4col .gs-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Prompt header within Text-to-3DGS spans only its own pair (2 cols) */
+    .gs-grid-4col .row-prompt-header {
+      grid-column: span 2;
+    }
+    .gs-video-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .gs-video-wrap video {
+      width: 100%;
+      display: block;
+    }
+    .frames-depleted-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(60, 60, 60, 0.55);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      border-radius: 0.5em;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      text-align: center;
+      padding: 0 12px;
+    }
+    .gs-video-wrap.depleted .frames-depleted-overlay { opacity: 1; }
+    .frames-depleted-overlay::before {
+      content: "⏸";
+      margin-right: 8px;
+      font-size: 18px;
+    }
+
+    /* Mute/unmute status overlay — top-left corner of each video */
+    .audio-status {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 16px;
+      opacity: 0.5;
+      pointer-events: none;
+      transition: opacity 0.2s ease, background 0.2s ease;
+      z-index: 2;
+    }
+    .audio-status.unmuted {
+      background: rgba(30, 144, 255, 0.85);
+      opacity: 0.9;
+    }
+    .video-label {
+      width: 100%;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 0.4em;
+      color: #333;
+    }
+
+    .publication-authors {
+      font-family: 'Google Sans', sans-serif;
+      text-align: center;
+    }
+
+    .author-block {
+      font-size: 19px;
+      color: black;
+      padding: 0 5px;
+      display: inline-block;
+      font-weight: 500;
+    }
+    /* VGGT-Omega style: blue links, underline on hover */
+    .publication-authors a {
+      color: hsl(204, 86%, 53%);
+      text-decoration: none;
+    }
+    .publication-authors a:hover {
+      text-decoration: underline;
+    }
+
+    .title-highlight {
+      background: linear-gradient(90deg, #4c1d95 0%, #a21caf 22%, #ec4899 48%, #f43f5e 72%, #ff3838 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    mark {
+      background-color: #f0e68c;
+      color: #333;
+      padding: 2px 5px;
+      border-radius: 3px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .audio-hint {
+      font-size: 18px;
+      color: #555;
+      text-align: center;
+      margin: 0.5em 0 1.2em;
+    }
+    .audio-hint .kbd {
+      display: inline-block;
+      padding: 1px 8px;
+      border: 1px solid #bbb;
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: #f7f7f7;
+      font-family: monospace;
+      font-size: 0.9em;
+    }
+    .audio-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="main-title">
+        <span class="title-highlight">FlowLong</span>: Training-free Long Audio-Video Generation<br>
+        via Manifold-constrained Tweedie Matching
+      </h1>
+      <br>
+
+      <div class="publication-authors">
+        <span class="author-block" style="font-size: 20px;"><a href="https://sites.google.com/view/janghopark" target="_blank">Jangho Park</a><sup>1*</sup>,</span>
+        <span class="author-block" style="font-size: 20px;"><a href="https://geonyeong-park.github.io/" target="_blank">Geon Yeong Park</a><sup>1*</sup>,</span>
+        <span class="author-block" style="font-size: 20px;"><a href="https://sites.google.com/view/gihyunkwon" target="_blank">Gihyun Kwon</a><sup>2&dagger;</sup>,</span>
+        <span class="author-block" style="font-size: 20px;"><a href="https://bispl.weebly.com/professor.html" target="_blank">Jong Chul Ye</a><sup>1&dagger;</sup></span>
+      </div>
+
+      <div class="publication-authors" style="padding-top: 10px;">
+        <span class="author-block" style="font-size: 20px;"><sup>1</sup>KAIST&nbsp;&nbsp;</span>
+        <span class="author-block" style="font-size: 20px;"><sup>2</sup>Amazon</span>
+      </div>
+      <div class="publication-authors" style="padding-top: 6px;">
+        <span class="author-block" style="font-size: 15px; color: #555;"><sup>*</sup>Equal contribution&nbsp;&nbsp;&nbsp;<sup>&dagger;</sup>Co-corresponding authors</span>
+      </div>
+
+    </div>
+
+    <p class="audio-hint">
+      <i class="fas fa-volume-up"></i> Videos are muted by default — <b>click any video to unmute</b> it (others auto-mute).
+      Press <span class="kbd">Enter</span> to pause or resume all videos.
+    </p>
+
+    <!-- Section: 30-second long-form audio-video generation -->
+    <div class="section" id="long-form-30s">
+      <div class="section-title">30-Second Long-form Audio-Video Generation</div>
+      <p style="width: 75%; text-align: center; font-size: 18px; margin: 0 auto 0.5em; color: #444;">
+        <mark>30-second</mark> videos with <mark>synchronized audio</mark>, from <b>LTX2</b>.
+        <br>
+        <span style="font-size: 15px; color: #666;">
+          Extending <b>LTX2</b>'s base 5-second generation budget by <b>×6</b>.
+        </span>
+      </p>
+
+      <div class="video-grid-two">
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/30s/0_high.jpg">
+            <source src="ltx2/30s/0_high.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/30s/1.jpg">
+            <source src="ltx2/30s/1.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/30s/2.jpg">
+            <source src="ltx2/30s/2.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/30s/3.jpg">
+            <source src="ltx2/30s/3.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section: 16-second audio-video samples -->
+    <div class="section" id="samples-16s">
+      <div class="section-title">16-Second Audio-Video Samples</div>
+      <p style="width: 75%; text-align: center; font-size: 18px; margin: 0 auto 0.5em; color: #444;">
+        Additional <mark>16-second</mark> samples with synchronized audio, from <b>LTX2</b>.
+        <br>
+        <span style="font-size: 15px; color: #666;">
+          Extending <b>LTX2</b>'s base 5-second generation budget by <b>×3</b>.
+        </span>
+      </p>
+
+      <div class="video-grid-three">
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/16s/ours0.jpg">
+            <source src="ltx2/16s/ours0.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/16s/ours1.jpg">
+            <source src="ltx2/16s/ours1.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/16s/ours2.jpg">
+            <source src="ltx2/16s/ours2.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/16s/ours3.jpg">
+            <source src="ltx2/16s/ours3.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/16s/ours4.jpg">
+            <source src="ltx2/16s/ours4.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/16s/ours5.jpg">
+            <source src="ltx2/16s/ours5.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/16s/ours6.jpg">
+            <source src="ltx2/16s/ours6.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/16s/ours7.jpg">
+            <source src="ltx2/16s/ours7.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video muted autoplay loop playsinline preload="none" poster="ltx2/16s/ours8.jpg">
+            <source src="ltx2/16s/ours8.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <br><br>
+  </div>
+
+  <script>
+    // ── Enter to pause/resume all videos ──────────────────────────────
+    let videosPlaying = true;
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        const videos = document.querySelectorAll("video");
+        if (videosPlaying) { videos.forEach(v => v.pause()); videosPlaying = false; }
+        else { videos.forEach(v => v.play()); videosPlaying = true; }
+      }
+    });
+
+    // ── Per-video prompts for the LTX-2 audio-video showcases ─────────
+    const SHOWCASE_PROMPTS = {
+      "ltx2/30s/0_high.mp4": `A mountain biker descending a winding singletrack through a redwood forest. He wears a full-face helmet and body armor, hands gripping the handlebars firmly as the bike pumps over roots and small drops. The rear wheel kicks up loose dirt and leaf litter. Towering redwoods surround the trail, their bases mossy and damp. Shafts of green-gold light filter through the canopy. The trail flows continuously without flat sections. A dynamic chase tracking shot from a drone weaving through trunks behind the rider. Sound: crunch of tires over dirt and roots, suspension compressing and rebounding, chain bouncing on chainstays, fast breathing inside the helmet, wind in trees overhead, distant creek somewhere below.`,
+      "ltx2/30s/1.mp4": `A drummer driving a rock song behind a full kit on a smoke-lit stage. He wears a black tank top, sweat dripping from his hair as his sticks blur across snare and toms. His foot kicks the bass drum in a steady pulse, hi-hat sizzling between hits. Stage lights pulse blue and red, and haze drifts across the cymbals catching the beams. Cables snake across the stage floor. He keeps a relentless rhythm without pause. A medium tracking shot orbiting slowly clockwise around the kit at chest height. Sound: punching kick drum, sharp snare backbeats, hi-hat sizzle, cymbal crashes ringing, sticks rebounding on rims, distant crowd roar muffled through stage monitors, sweat drops hitting the floor tom.`,
+      "ltx2/30s/2.mp4": `A wolf trotting steadily through a snow-covered boreal forest. Its thick grey fur is dusted with snowflakes, and its breath forms white clouds in the cold air. Its paws crunch through the fresh snow in an even rhythm. Tall dark spruce trees line both sides of the trail, their branches heavy with snow. The light is pale and diffused through an overcast winter sky. The wolf moves with tireless purpose, eyes forward. A tracking shot following from the side at a steady pace. Sound: rhythmic crunching of paws in deep snow, wolf panting with visible breath, light snowfall hitting branches, wind sighing through the spruce canopy, distant crack of a frozen branch, faint howl from far away.`,
+      "ltx2/30s/3.mp4": `A lone cyclist pedaling steadily along a coastal highway with the ocean stretching to the horizon on one side. He wears a bright yellow jersey and leans forward on his road bike, legs spinning in a constant cadence. The road curves gently along the clifftop, with crashing waves visible below. Dry golden grass covers the hillside on the other side of the road. Strong sunlight casts his shadow on the asphalt. A tracking shot from a vehicle following alongside. Sound: steady whir of bicycle chain and gears, tires humming on smooth asphalt, wind rushing past the rider, ocean waves crashing on rocks below, seagulls calling overhead, rhythmic breathing.`,
+      "ltx2/16s/ours0.mp4": `A cinematic scene from a classic western movie, featuring a rugged man riding a powerful horse through the vast Gobi Desert at sunset. The man, dressed in a dusty cowboy hat and a worn leather jacket, reins tightly on the horse's neck as he gallops across the golden sands. The sun sets dramatically behind them, casting long shadows and warm hues across the landscape. The background is filled with rolling dunes and sparse, rocky outcrops, emphasizing the harsh beauty of the desert. A dynamic wide shot from a low angle, capturing both the man and the expansive desert vista. Sound: rhythmic hoofbeats on sand, dry desert wind, occasional creak of leather saddle.`,
+      "ltx2/16s/ours1.mp4": `A handheld camera captures a dog running through a park with a joyful exploration, the camera following the dog closely and bouncing and tilting with its movements. The dog bounds through the grass, tail wagging excitedly, sniffing at flowers and chasing after butterflies. Its fur glistens in the sunlight, and its eyes sparkle with enthusiasm. The park is filled with trees and colorful blooms, and the background shows a blurred path leading into the distance. The camera angle changes dynamically, providing a sense of the dog's lively energy and the vibrant environment around it. Sound: happy panting and playful barking, paws rustling through grass, birds chirping, light breeze through the trees.`,
+      "ltx2/16s/ours2.mp4": `A handheld shot following a young child running through a field of tall grass, capturing the spontaneity and playfulness of their movements. The child has curly brown hair and a mischievous smile, arms swinging freely as they sprint across the green expanse. Their small feet kick up bits of grass and dirt, creating a trail behind them. The background features a blurred landscape with rolling hills and scattered wildflowers, bathed in warm sunlight. The photo has a natural, documentary-style quality, emphasizing the dynamic motion and joy of the moment. A dynamic handheld shot from a slightly elevated angle, following the child's energetic run. Sound: child laughing and squealing with delight, feet swishing through tall grass, gentle wind, distant nature ambiance.`,
+      "ltx2/16s/ours3.mp4": `An action shot of a cheetah in its natural habitat, sprinting at full speed while chasing its prey across the savanna. The cheetah's golden fur glistens under the bright African sun, and its muscular body is stretched out in a powerful run. Its sharp eyes focus intently on the fleeing antelope, and its distinctive black tear marks streak down its face. The background is a blurred landscape with tall grass swaying in the wind, and distant acacia trees. The cheetah's tail is raised high, and its paws leave deep prints in the soft earth. A dynamic mid-shot capturing the intense moment of pursuit. Sound: rapid pounding of paws on dry savanna earth, wind rushing, dry grass rustling intensely, distant thudding of fleeing hooves.`,
+      "ltx2/16s/ours4.mp4": `A dynamic tracking shot following a skateboarder performing a series of fluid tricks down a bustling city street. The skateboarder, wearing a black helmet and a colorful shirt, moves with grace and confidence, executing flips, grinds, and spins. The camera captures the skateboarder's fluid movements, capturing the essence of each trick with precision. The background showcases the urban environment, with tall buildings, busy traffic, and passersby in the distance. The lighting highlights the skateboarder's movements, creating a sense of speed and energy. The overall style is reminiscent of a skateboarding documentary, emphasizing the natural and dynamic nature of the tricks. Sound: board clacking and flipping on concrete, grinding along a metal rail, urban traffic hum, onlookers reacting in the background.`,
+      "ltx2/16s/ours5.mp4": `A large brown bear walking along a shallow salmon stream in Alaska, splashing through the water with heavy deliberate steps. Water sprays from its thick fur with each stride. The stream bed is rocky and surrounded by dense green forest. Other bears are visible far upstream, also wading. The overcast sky provides flat even light across the scene. A wide tracking shot following the bear from the riverbank. Sound: heavy splashing footsteps in shallow water, rushing stream current over rocks, bear snorting and breathing heavily, distant bear growls upstream, water dripping from fur, wind through spruce trees.`,
+      "ltx2/16s/ours6.mp4": `A horse cantering across a wide open meadow in the Swiss Alps, rider sitting deep in the saddle with a steady posting rhythm. The horse's mane flows with each stride, and its hooves throw up bits of grass and wildflowers. Snow-capped mountain peaks form a dramatic backdrop under a clear blue sky. The meadow is dotted with yellow and purple wildflowers. The rider wears a simple jacket and rides with relaxed confidence. A wide tracking shot from the side keeping pace with the canter. Sound: three-beat canter rhythm of hooves on soft ground, leather saddle creaking, horse snorting rhythmically with exertion, rider's jacket flapping in the wind, meadow grass swishing against the horse's legs, cowbells ringing from a distant alpine pasture.`,
+      "ltx2/16s/ours7.mp4": `A street musician playing the violin on a cobblestone sidewalk in Paris during autumn. Fallen golden leaves scatter around his feet as pedestrians walk past. He stands next to an open violin case with a few coins inside, his bow moving passionately across the strings. He wears a long wool coat and a beret, his eyes closed in concentration. The Eiffel Tower is faintly visible in the distant background through the tree-lined boulevard. A wide tracking shot slowly moving around the musician. Sound: soaring violin melody with vibrato, bow scraping across strings, footsteps of passersby on cobblestone, rustling autumn leaves, distant city traffic.`,
+      "ltx2/16s/ours8.mp4": `A snowboarder carving wide turns down an open powder slope in the Alps. She wears a red shell jacket and goggles, her board kicking up plumes of fresh snow with each edge transition. Her body leans into each turn rhythmically, weight shifting heel to toe. The slope is bordered by dense fir trees laden with snow, and the sun casts crisp shadows across the white expanse. Snow crystals drift in the air behind her. Distant peaks rise above the tree line. A handheld tracking shot from a vehicle on a parallel piste keeping pace with her descent. Sound: hiss of edges cutting fresh powder, whump of compressed snow under each turn, wind rushing past goggles, jacket fabric flapping, distant chairlift hum, snow crystals tinkling against branches.`,
+    };
+
+    function makePromptBlock(label, fullText) {
+      const wrap = document.createElement("div");
+      wrap.className = "prompt-wrap";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "prompt-toggle";
+      btn.setAttribute("aria-expanded", "false");
+      btn.innerHTML = `<span class="label"></span><span class="chevron">▾</span>`;
+      btn.querySelector(".label").textContent = label;
+      const panel = document.createElement("div");
+      panel.className = "prompt-panel";
+      panel.textContent = fullText;
+      btn.addEventListener("click", () => {
+        const open = panel.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      wrap.appendChild(btn);
+      wrap.appendChild(panel);
+      return wrap;
+    }
+
+    function attachShowcasePrompts() {
+      document
+        .querySelectorAll("#long-form-30s .video-item, #samples-16s .video-item")
+        .forEach(item => {
+          const src = item.querySelector("source")?.getAttribute("src");
+          const text = SHOWCASE_PROMPTS[src];
+          if (!text) return;
+          item.appendChild(makePromptBlock("Show prompt", text));
+        });
+    }
+    attachShowcasePrompts();
+
+    // ── Lazy autoplay: play videos only when scrolled into view ───────
+    (function lazyAutoplay() {
+      const videos = Array.from(document.querySelectorAll("video"));
+      if (!videos.length) return;
+      videos.forEach(v => v.removeAttribute("autoplay"));
+      if (!("IntersectionObserver" in window)) {
+        videos.forEach(v => v.play().catch(() => {}));
+        return;
+      }
+      const obs = new IntersectionObserver(entries => {
+        for (const e of entries) {
+          if (e.isIntersecting) e.target.play().catch(() => {});
+          else e.target.pause();
+        }
+      }, { threshold: 0.05 });
+      setTimeout(() => videos.forEach(v => obs.observe(v)), 50);
+    })();
+
+    // ── Click any video to unmute it; auto-mute the others ────────────
+    const allVideos = Array.from(document.querySelectorAll("video"));
+    function makeStatusIcon(video) {
+      const status = document.createElement("div");
+      status.className = "audio-status muted";
+      status.innerHTML = '<i class="fas fa-volume-xmark"></i>';
+      video.parentElement.appendChild(status);
+      video._statusEl = status;
+    }
+    function refreshStatusIcon(video) {
+      const el = video._statusEl;
+      if (!el) return;
+      if (video.muted) {
+        el.classList.remove("unmuted"); el.classList.add("muted");
+        el.innerHTML = '<i class="fas fa-volume-xmark"></i>';
+      } else {
+        el.classList.remove("muted"); el.classList.add("unmuted");
+        el.innerHTML = '<i class="fas fa-volume-high"></i>';
+      }
+    }
+    allVideos.forEach(v => {
+      makeStatusIcon(v);
+      refreshStatusIcon(v);
+      v.addEventListener("click", () => {
+        if (v.muted) {
+          allVideos.forEach(other => {
+            if (other !== v) {
+              other.muted = true;
+              other.classList.remove("audio-active");
+              refreshStatusIcon(other);
+            }
+          });
+          v.muted = false;
+          v.classList.add("audio-active");
+        } else {
+          v.muted = true;
+          v.classList.remove("audio-active");
+        }
+        refreshStatusIcon(v);
+      });
+    });
+  </script>
+
+</body></html>
